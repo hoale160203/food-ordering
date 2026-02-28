@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Kaisei+Decol&family=Kodchasan:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Scope+One&family=Slabo+13px&family=Space+Grotesk:wght@300..700&family=Squada+One&display=swap"
+        rel="stylesheet">
+    <title>Food Ordering v1.0</title>
+    <style>
+        #header-section {
+            background-color: #1AC073;
+            padding: 0px;
+        }
+
+        #menu-section {
+            height: 100px;
+            padding: 0px;
+            display: flex;
+            align-items: center;
+        }
+
+        #frame-30 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #display-hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cooking-man {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        #button-kitchen button:hover {
+            background-color: #F3BA00 !important;
+        }
+
+        @media(max-width: 992px) {
+            #display-hero {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 400px !important;
+            }
+
+            #cooking-man {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 400px !important;
+            }
+
+
+
+            #food-list-row1 {
+                flex-wrap: wrap;
+            }
+
+            #food-list-row2 {
+                flex-wrap: wrap;
+            }
+
+            #load-more {
+                height: 100px !important;
+            }
+
+            #blog-section-body {
+                flex-wrap: wrap;
+                width: 1000px;
+            }
+
+            #blog-section-three {
+                display: flex;
+                flex-wrap: no-wrap;
+            }
+
+        }
+
+        #blog-section-one {
+            display: flex;
+            width: 300px;
+            flex-wrap: wrap;
+        }
+
+        @media(max-width: 576px) {
+            #blog-section-body {
+                flex-wrap: wrap;
+                width: 300px;
+            }
+
+            #blog-section-one {
+                display: flex;
+                width: 300px;
+            }
+
+            #blog-section-three {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            #blog-section-two {
+                display: flex;
+                width: 300px;
+            }
+
+            .blog-background {
+                width: 300px !important;
+                background-position: -100px 0px;
+                height: 220px !important;
+            }
+
+            #pizza-list {
+                width: 200px !important;
+            }
+
+            .menu a {
+                font-size: 15px !important;
+            }
+
+            #frame-30 h1 {
+                font-size: 20px !important;
+            }
+
+            #display-hero {
+                height: 200px !important;
+            }
+
+            #display-hero div h1 {
+                font-size: 40px !important;
+            }
+
+            #display-hero div p {
+                font-size: 12px !important;
+            }
+
+            #display-hero div div input {
+                height: 30px !important;
+                width: 200px !important;
+            }
+
+            #display-hero div div button {
+                height: 30px !important;
+            }
+
+            #cooking-man {
+                height: 200px !important;
+                padding-left: 120px !important;
+                padding-right: 180px !important;
+                box-sizing: border-box;
+            }
+
+            #cooking-man div {
+                width: 300px !important;
+                height: 200px !important;
+            }
+
+            #pizza-table thead td {
+                font-size: 12px !important;
+            }
+
+            #pizza-table thead td:nth-child(2) {
+                padding-right: 20px !important;
+            }
+
+            #pizza-table thead td:nth-child(3) {
+                padding-right: 60px !important;
+            }
+
+
+            #pizza-table-body img {
+                width: 100px;
+                height: 100px;
+            }
+
+            #pizza-table-body a {
+                font-size: 10px !important;
+            }
+
+            #pizza-table-body h1,
+            p,
+            td {
+                font-size: 12px !important;
+            }
+
+            #pizza-table-body button {
+                width: 15px !important;
+                height: 15px !important;
+            }
+
+            #pizza-table-body td:nth-child(3) p {
+                width: 15px !important;
+                height: 15px !important;
+                font-size: 10px !important;
+                padding-right: 17px !important;
+                padding-top: 0px !important;
+                padding-bottom: 15px !important;
+                box-sizing: border-box;
+            }
+        }
+
+        .payment1::after {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 1px solid gray;
+        }
+
+        .payment2::after {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 1px solid gray;
+        }
+
+        .payment3::after {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 1px solid gray;
+        }
+
+        .payment1 {
+            margin-left: 50px;
+            position: relative;
+        }
+
+        .payment2 {
+            margin-left: 149px;
+            position: relative;
+        }
+
+        .payment3 {
+            margin-left: 99px;
+            position: relative;
+        }
+
+        #payment-method-1 {
+            display: none;
+        }
+
+        #payment-method-2 {
+            display: none;
+        }
+
+        #payment-method-3 {
+            display: none;
+        }
+
+        /* #payment-method-1:checked+.payment1::after,
+        #payment-method-2:checked+.payment2::after,
+        #payment-method-3:checked+.payment3::after {
+            background-color: #1AC073;
+        } */
+
+        .payment1 i {
+            position: absolute;
+            top: 2px;
+            filter: saturate(100) brightness(100%) hue-rotate(300deg);
+            display: none;
+        }
+
+        .payment2 i {
+            position: absolute;
+            top: 2px;
+            filter: saturate(100) brightness(100%) hue-rotate(300deg);
+            display: none;
+        }
+
+        .payment3 i {
+            position: absolute;
+            top: 2px;
+            filter: saturate(100) brightness(100%) hue-rotate(300deg);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid" id="header-section">
+        <div class="container-fluid" id="menu-section">
+            <div class="container" id="frame-30">
+                <h1 style="font-size:30px; font-family: Squada One; color: white; margin: 0px;">WHAT2EAT</h1>
+                <div class="menu" style="padding-top:5px; padding-bottom:5px;;box-sizing: border-box;">
+                    <a href="" style="font-size:20px; font-family: Arial; color: white; margin-right: 20px;">Home</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">About</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Menu</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Blog</a>
+                    <a href="" style="font-size:20px; font-family: Arial;color: white;">Contact</a>
+                </div>
+                <div>
+                    <a href="" style="margin-right: 30px;">
+                        <img src="search.png" alt="" width="20px" height="20px">
+                    </a>
+                    <a href=""><img src="Card.png" alt="" width="17px" height="20px" id="gio-hang"></a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6" id="display-hero" style="padding: 0px;  height: 640px;">
+                <div>
+                    <h1 style="color: #FFFFFF; font-size: 60px; font-weight: 400;">Authentic Home <br>food in UK</h1>
+                    <p style=" color: #FFFFFF;">What2Eat is a courier service in which authentic home cook <br>food is
+                        delivered to a customer.</p>
+                    <div style="display: flex;">
+                        <input type="text" name="search-food" id="search-food" placeholder="Search food you love"
+                            style="height: 50px; width: 280px; border: 0px; border-radius: 5px 0px 0px 5px; padding-left: 20px; box-sizing: border-box;">
+                        <button
+                            style="color: white; height: 50px; width: 100px; border: 0px; border-radius: 0px 5px 5px 0px; background-color: rgb(254, 193, 26);">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" id="cooking-man"
+                style="padding: 0px;  height: 640px; padding-right: 200px; box-sizing: border-box;">
+                <div style="width: 500px; height: 400px;">
+                    <img src="cooking.man.header.png" alt="" width="100%" height="100%">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="padding: 0px;padding-top: 100px; box-sizing: border-box; margin:0px 100px 0px 100px">
+        <div style="display: flex; justify-content: center; padding: 10px 0px 20px 0px; margin-bottom: 100px;">
+            <a href="" style="margin: 0px 10px; color: #1AC073;">Home</a>
+            <span>/</span>
+            <a href="" style="margin: 0px 10px; color: #1AC073;">Trending</a>
+            <span>/</span>
+            <a href="" style="margin: 0px 10px; color: black;">Famous Tandoor</a>
+        </div>
+        <table id="pizza-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <td
+                        style="font-family: Lexend Deca ;font-size: 20px;padding-right:30%; font-weight: 500; padding-bottom: 50px;">
+                        PRODUCT
+                    </td>
+                    <td
+                        style="font-family: Lexend Deca ;font-size: 20px;padding-right:10%;font-weight: 500; padding-bottom: 50px;">
+                        PRICE
+                    </td>
+                    <td
+                        style="font-family: Lexend Deca ;font-size: 20px;padding-right:10%;font-weight: 500; padding-bottom: 50px;">
+                        QTY
+                    </td>
+                    <td
+                        style="font-family: Lexend Deca ;font-size: 20px;padding-right:10%;font-weight: 500; padding-bottom: 50px;">
+                        UNIT
+                        PRICE</td>
+                </tr>
+            </thead>
+            <tbody id="pizza-table-body">
+            </tbody>
+        </table>
+        <div class="row" style="margin:0px;margin-top: 200px; margin-bottom: 20px;">
+            <div class="col-md-6" style="display: flex; padding: 0px;">
+                <input id="input-voucher" type="text" style="height: 50px; width:200px" placeholder="Voucher code">
+                <button id="redeem"
+                    style="background-color: #1AC073; border: 0px; border-radius: 0px 5px 5px 0px; width: 100px; height: 50px;">Redeem</button>
+            </div>
+            <div class="col-md-6" style="padding: 0px; padding-left: 200px; box-sizing: border-box;">
+                <div class="row" style="margin-bottom: 50px;">
+                    <div class="col-md-6" style="font-family: Lexend Deca;">Subtotal</div>
+                    <div id="subtotal" class="col-md-6" style="font-family: Lexend Deca;">$0</div>
+                </div>
+                <div class="row" style="margin-bottom: 50px;">
+                    <div class="col-md-6" style="font-family: Lexend Deca;">Shipping fee</div>
+                    <div class="col-md-6" style="font-family: Lexend Deca;">$0</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6" style="font-family: Lexend Deca;">Coupon</div>
+                    <div id="coupon" class="col-md-6" style="font-family: Lexend Deca;">No</div>
+                </div>
+                <hr>
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-6" style="font-family: Lexend Deca; font-size: 25px; font-weight: 700;">TOTAL
+                    </div>
+                    <div id="total" class="col-md-6" style="font-family: Lexend Deca; font-size: 25px;">$0</div>
+                </div>
+                <div id="check-out" class="row" style="margin:0px; margin-top: 20px;"><button
+                        style="background-color: #1AC073; width: 320px; color: white; border: 0px; height: 40px; border-radius: 10px;">Check
+                        Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer"
+        style="height: 130px; background-color: #1AC073; padding-top: 30px; font-size: 15px; margin-top: 200px;">
+        <div class="container" id="frame-30">
+            <h1 style="font-size:30px; font-family: Squada One; color: white; margin: 0px;">WHAT2EAT</h1>
+            <div class="menu" style="padding-top:5px; padding-bottom:5px;;box-sizing: border-box;">
+                <a href="" style="font-size:20px; font-family: Arial; color: white; margin-right: 20px;">Home</a>
+                <a href=""
+                    style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">About</a>
+                <a href=""
+                    style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Menu</a>
+                <a href=""
+                    style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Blog</a>
+                <a href="" style="font-size:20px; font-family: Arial;color: white;">Contact</a>
+            </div>
+            <div>
+                <a href="" style="margin-right: 5px;">
+                    <img src="facebook.png" alt="" width="20px" height="20px">
+                </a>
+                <a href=""><img src="instagram.png" alt="" width="20px" height="20px" id="gio-hang"></a>
+            </div>
+        </div>
+        <div style="border: 0.2px solid white; margin-left: 200px; margin-right: 200px;"></div>
+        <p style="text-align: center; margin-top: 20px; color: white; font-size: 12px;">Copyright @2022 What2Eat</p>
+    </div>
+    <div id="my-modal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="width: 700px; height: 650px;">
+                <div class="modal-header" style="padding-left: 270px; padding-top:50px;box-sizing: border-box;">
+                    <h5 class="modal-title"
+                        style="color: #1AC073; font-family: Lexend Deca; font-size: 20px; font-weight: 300;">Make
+                        Payment</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="display: flex; justify-content: center; margin-bottom: 50px;">
+                        <div
+                            style="width: 30px;height: 30px;border-radius: 50px; background-color: #1AC073; padding-left: 10px; padding-top: 2px;box-sizing: border-box; color: white;">
+                            1</div>
+                        <div>
+                            <hr style="border: 1px solid rgb(212, 210, 210); width: 20px;">
+                        </div>
+                        <div
+                            style="width: 30px;height: 30px;border-radius: 50px; background-color: rgb(212, 210, 210); padding-left: 10px; padding-top: 2px;box-sizing: border-box; color: white;">
+                            2</div>
+                    </div>
+                    <div class="row" style="padding: 0px 50px 0px 50px;">
+                        <div class="col-sm-6">
+                            <input type="text" placeholder="First Name" id="input-first-name"
+                                style="height: 40px; background-color: rgb(243, 243, 243); width: 250px; border: 0px; border-radius: 5px; margin-bottom: 20px; padding-left: 10px;">
+                            <input type="text" placeholder="Emai Address" id="input-email-address"
+                                style="height: 40px; background-color: rgb(243, 243, 243);width: 250px; border-radius: 5px; margin-bottom: 20px; border: 0px; padding-left: 10px;">
+                            <p style="font-size: 15px; color: #1AC073;font-family: Lexend Deca;">Select Method of
+                                Payment</p>
+                            <div>
+                                <div style="display: flex; margin-bottom: 20px; padding-top: 10px;">
+                                    <i class="fa-regular fa-credit-card"
+                                        style="padding: 4px; box-sizing: border-box; margin-right: 10px; filter: saturate(100) brightness(100%) hue-rotate(300deg); "></i>
+                                    <div style="font-size: 15px; font-family: Lexend Deca;">Credit Card
+                                        Or Debit</div>
+                                    <input type="radio" style="margin-left: 50px; width: 20px; height: 20px;"
+                                        name="payment-method" id="payment-method-1" value="CreditCard">
+                                    <label for="payment-method-1" class="payment payment1"><i
+                                            class="fa-solid fa-check"></i></label>
+                                </div>
+                                <div style="display: flex;margin-bottom: 20px; padding-top: 10px;">
+                                    <i class="fa-brands fa-paypal"
+                                        style="padding: 4px; box-sizing: border-box; margin-right: 10px; filter: saturate(100) brightness(100%);"></i>
+                                    <div style="font-size: 15px; font-family: Lexend Deca;">Paypal</div>
+                                    <input type="radio" style="margin-left: 149px; width: 20px; height: 20px;"
+                                        name="payment-method" id="payment-method-2" value="Paypal">
+                                    <label for="payment-method-2" class="payment payment2"><i
+                                            class="fa-solid fa-check"></i></label>
+                                </div>
+                                <div style="display: flex; padding-top: 10px;">
+                                    <i class="fa-solid fa-building-columns"
+                                        style="padding: 4px; box-sizing: border-box; margin-right: 10px; filter: saturate(100) brightness(100%) hue-rotate(300deg);"></i>
+                                    <div style="font-size: 15px; font-family: Lexend Deca;">Bank Transfer</div>
+                                    <input type="radio" style="margin-left: 99px; width: 20px; height: 20px;"
+                                        name="payment-method" id="payment-method-3" value="BankTransfer">
+                                    <label for="payment-method-3" class="payment payment3"><i
+                                            class="fa-solid fa-check"></i></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class=" col-sm-6">
+                            <input type="text" placeholder="Last Name" id="input-last-name"
+                                style="height: 40px; width: 250px;border-radius: 5px; margin-bottom: 20px; border: 0px;background-color: rgb(243, 243, 243);padding-left: 10px;">
+                            <input type="text" placeholder="Address for Delivery" id="input-address-for-delivery"
+                                style="height: 100px; width: 250px;border-radius: 5px; margin-bottom: 20px; border: 0px;background-color: rgb(243, 243, 243);padding-left: 10px;">
+                            <input type="text" placeholder="Mobile Phone" id="input-mobile-phone"
+                                style="height: 40px; width: 250px;border-radius: 5px; border: 0px;background-color: rgb(243, 243, 243); padding-left: 10px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="modal-add-order"
+                        style="background-color: #1AC073; height: 50px; width: 200px; margin-right: 230px; border-radius: 10px; border: 0px; color: white; font-weight: 500; font-size: 20px;">Go
+                        to
+                        Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="my-modal1" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="width: 700px; height: 650px;">
+                <div class="modal-header" style="padding-left: 270px; padding-top:50px;box-sizing: border-box;">
+                    <h5 class="modal-title"
+                        style="color: #1AC073; font-family: Lexend Deca; font-size: 20px; font-weight: 300;">
+                        Make
+                        Payment</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="display: flex; justify-content: center; margin-bottom: 50px;">
+                        <div
+                            style="width: 30px;height: 30px;border-radius: 50px; background-color: #1AC073; padding-left: 10px; padding-top: 2px;box-sizing: border-box; color: white;">
+                            1</div>
+                        <div>
+                            <hr style="border: 1px solid #1AC073; width: 20px;">
+                        </div>
+                        <div
+                            style="width: 30px;height: 30px;border-radius: 50px; background-color: #1AC073; padding-left: 10px; padding-top: 2px;box-sizing: border-box; color: white;">
+                            2</div>
+                    </div>
+                    <div style="display: flex; justify-content: center;">
+                        <div
+                            style="width: 150px;height: 150px;display: flex; justify-content: center; align-items: center; background-color: #1AC073; border-radius: 40%;">
+                            <img src="Vector41.png" alt="">
+                        </div>
+                    </div>
+                    <p
+                        style="color: #223263; font-family: Lexend Deca; font-size: 30px; text-align: center; font-weight: 700; margin-top: 30px;">
+                        Success
+                    </p>
+                    <div style="display: flex; justify-content: center;">
+                        <button type="button" data-dismiss="modal"
+                            style="background-color: #1AC073; height: 50px; width: 200px; border-radius: 10px; border: 0px; color: white; font-weight: 700; font-size: 20px;">
+                            Complete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            var gPizzaList = [];
+            var gSubTotal = 0;
+            var gPayment_method = "";
+            var gvoucher_id = null;
+            onPageLoading();
+
+            $(document).on("click", ".decrease", function () {
+                var vPizzaNumber = Number(localStorage.getItem(`${$(this).closest("div").attr("class")}`));
+                if (vPizzaNumber <= 1) {
+                    vPizzaNumber = 1;
+                }
+                else {
+                    vPizzaNumber -= 1;
+                }
+                localStorage.setItem(`${$(this).closest("div").attr("class")}`, vPizzaNumber);
+                $(this).closest("div").find("p").html(vPizzaNumber);
+                console.log(vPizzaNumber);
+                console.log();
+                $(`.price-${$(this).closest("div").attr("class")}`).html("$" + vPizzaNumber * Number($(`.unit-price-${$(this).closest("div").attr("class")}`).html().slice(1)));
+            })
+
+            $(document).on("click", ".increase", function () {
+                var vPizzaNumber = Number(localStorage.getItem(`${$(this).closest("div").attr("class")}`));
+                vPizzaNumber += 1;
+                localStorage.setItem(`${$(this).closest("div").attr("class")}`, vPizzaNumber);
+                $(this).closest("div").find("p").html(vPizzaNumber);
+                $(`.price-${$(this).closest("div").attr("class")}`).html("$" + vPizzaNumber * Number($(`.unit-price-${$(this).closest("div").attr("class")}`).html().slice(1)));
+            })
+
+            $(document).on("click", ".remove", function () {
+                localStorage.removeItem(`${$(this).closest("td").find('div').attr("class")}`);
+            })
+
+            $("#redeem").on("click", function () {
+                var vQueryVoucherCode = {
+                    voucherCode: "",
+                };
+                vQueryVoucherCode.voucherCode = $.trim($("#input-voucher").val());
+                var vSearchParams = new URLSearchParams(vQueryVoucherCode);
+                $.ajax({
+                    url: "https://food-ordering-fvo9.onrender.com/api" + "/vouchers" + "?" + vSearchParams.toString(),
+                    type: "GET",
+                    dataType: 'json', // added data type
+                    success: function (res) {
+                        $("#coupon").html(res[0].discount + "%");
+                        $("#total").html(`$${gSubTotal * Number(res[0].discount) / 100}`);
+                        gvoucher_id = res[0].id;
+                        console.log(gvoucher_id);
+                    },
+                    error: function (ajaxContext) {
+                        alert(ajaxContext.responseText)
+                    }
+                });
+            })
+            $("#check-out").on("click", function () {
+                $("#my-modal").modal("show");
+            })
+
+            $(document).on("click", "#modal-add-order", function () {
+                var vOrder = {
+                    firstName: "",
+                    lastName: "",
+                    // Chú ý validate email
+                    email: "",
+                    address: "",
+                    phone: "",
+                    // Payment method là 1 trong 3 giá trị: CreditCard - Paypal - BankTransfer
+                    methodPayment: "",
+                    // Voucher id lấy giá trị id khi kiểm tra mã giảm giá (Xem cấu trúc phần (**))
+                    voucherId: null,
+                    details: [],
+                }
+                // Bước 1: Thu thập dữ liệu
+                getDataOrder(vOrder);
+                // Bước 2: validate dữ liệu
+                var vValidated = validateOrder(vOrder);
+                if (vValidated) {
+                    $.ajax({
+                        url: "https://food-ordering-fvo9.onrender.com/api" + "/orders",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(vOrder),
+                        success: function (res) {
+                            console.log(res);
+                            $("#my-modal").modal("hide");
+                            $("#my-modal1").modal("show");
+                        },
+                        error: function (ajaxContext) {
+                            alert(ajaxContext.responseText)
+                        }
+                    })
+                }
+            })
+            function onPageLoading() {
+                $.ajax({
+                    url: "https://64747ed27de100807b1b0fa4.mockapi.io/api/v1/" + "/pizza",
+                    type: "GET",
+                    dataType: 'json', // added data type
+                    // async: false,
+                    success: function (res) {
+                        gPizzaList = res;
+                        console.log(gPizzaList);
+                        var demSanPham = Number(localStorage.getItem("demSanPham"));
+                        if (demSanPham != 0) {
+                            for (var bI = 0; bI < gPizzaList.length; bI++) {
+                                var vPizza = Number(localStorage.getItem(`pizza${bI + 1}`));
+                                if (vPizza != 0) {
+                                    $("#pizza-table-body").append(`
+                                        <tr style="border-bottom: 1px solid rgb(204, 203, 203);;">
+                                            <td style="display: flex; padding-top:40px; padding-bottom:40px">
+                                                <img src="${gPizzaList[bI].imageUrl}" alt="" width="200px" height="200px">
+                                                <div style="margin-left: 30px;">
+                                                    <h1 style="font-size: 20px; font-family: Lexend Deca">${gPizzaList[bI].name}</h1>
+                                                    <p style="font-family: Lexend Deca; font-size: 12px; color: gray;">beef patties, Iceberg
+                                                        lettuce, <br>
+                                                        American cheese,
+                                                        pickles, ...</p>
+                                                </div>
+                                            </td>
+                                            <td class="price-pizza${bI + 1}" style="font-size: 20px; font-family: Lexend Deca">$${vPizza * gPizzaList[bI].price}</td>
+                                            <td>
+                                                <div style="display: flex;" class="pizza${bI + 1}">
+                                                    <button style="color: #1AC073; width: 30px; height: 30px; border: 0px;" class="decrease">-</button>
+                                                    <p
+                                                        style="width: 30px; height: 30px; margin:0px; padding-left: 10px;padding-top: 3px; box-sizing: border-box; background-color: rgb(244, 244, 244);">
+                                                        ${vPizza}</p>
+                                                    <button style="color: #1AC073; width: 30px; height: 30px; border: 0px;" class="increase">+</button>
+                                                </div>
+                                                <a href="" style="color: red; text-decoration: underline !important;" class="remove">Remove item</a>
+                                            </td>
+                                            <td class="unit-price-pizza${bI + 1}" style="font-size: 20px;font-family: Lexend Deca">$${gPizzaList[bI].price}</td>
+                                        </tr>
+                                    `)
+                                }
+                                gSubTotal += vPizza * gPizzaList[bI].price;
+                            }
+                            console.log(gSubTotal)
+                            $("#subtotal").html(`$${gSubTotal}`);
+                            $("#total").html(`$${gSubTotal}`);
+                        }
+                        else {
+                            $("#pizza-table").html(`Không có sản phẩm`);
+                        }
+                    },
+                    error: function (ajaxContext) {
+                        alert(ajaxContext.responseText)
+                    }
+                });
+            }
+
+            function getDataOrder(paramOrder) {
+                paramOrder.firstName = $.trim($("#input-first-name").val());
+                paramOrder.lastName = $.trim($("#input-last-name").val());
+                paramOrder.email = $.trim($("#input-email-address").val());
+                paramOrder.address = $.trim($("#input-address-for-delivery").val());
+                paramOrder.phone = $.trim($("#input-mobile-phone").val());
+                paramOrder.methodPayment = gPayment_method;
+                paramOrder.voucherId = gvoucher_id;
+                $.ajax({
+                    url: "https://64747ed27de100807b1b0fa4.mockapi.io/api/v1/" + "/pizza",
+                    type: "GET",
+                    dataType: 'json', // added data type
+                    async: false,
+                    success: function (res) {
+                        console.log(res);
+                        for (var bI = 0; bI < res.length; bI++) {
+                            var vPizza = localStorage.getItem(`pizza${bI + 1}`)
+                            if (vPizza != null) {
+                                paramOrder.details.push({
+                                    foodId: bI + 1,
+                                    quantity: vPizza,
+                                });
+                            }
+                        }
+                    },
+                    error: function (ajaxContext) {
+                        alert(ajaxContext.responseText)
+                    }
+                });
+                console.log(paramOrder);
+            }
+
+            function validateOrder(paramOrder) {
+                var re = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                if (paramOrder.firstName === "" || paramOrder.lastName === "" || paramOrder.email === "" || paramOrder.address === "" || paramOrder.phone === "") {
+                    alert("Vui lòng nhập đủ thông tin");
+                    return false;
+                }
+                if (paramOrder.methodPayment === "") {
+                    alert("Vui lòng chọn phương thức thành toán");
+                    return false;
+                }
+                if (!re.test(paramOrder.email)) {
+                    alert("Email không hợp lệ");
+                    return false;
+                }
+                return true;
+            }
+            $(".payment").on("click", function () {
+                // Xử lý dấu tick
+                $(".payment").find("i").css("display", "none");
+                $(this).closest('label').find("i").css("display", "inline-block");
+                // Xử lý màu nền khi click
+                $(".payment").closest('div').css("background-color", "white");
+                $(this).closest('div').css("background-color", "#b1ffda");
+                // Xử lý sự kiện dữ liệu
+                gPayment_method = $(this).closest('div').find("input").val();
+            })
+        })
+    </script>
+</body>
+
+</html>

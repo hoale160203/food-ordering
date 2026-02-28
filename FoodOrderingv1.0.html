@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Kaisei+Decol&family=Kodchasan:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Scope+One&family=Slabo+13px&family=Space+Grotesk:wght@300..700&family=Squada+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Food Ordering v1.0</title>
+    <style>
+        #header-section {
+            background-color: #1AC073;
+            padding: 0px;
+        }
+
+        #menu-section {
+            height: 100px;
+            padding: 0px;
+            display: flex;
+            align-items: center;
+        }
+
+        #frame-30 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #display-hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cooking-man {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        #button-kitchen button:hover {
+            background-color: #F3BA00 !important;
+        }
+
+        @media (max-width: 576px) {
+
+            /*Xử lý resposive cho header*/
+            .menu a {
+                font-size: 15px !important;
+            }
+
+            #frame-30 h1 {
+                font-size: 20px !important;
+            }
+
+            #display-hero {
+                height: 200px !important;
+            }
+
+            #display-hero div h1 {
+                font-size: 40px !important;
+            }
+
+            #display-hero div p {
+                font-size: 12px !important;
+            }
+
+            #display-hero div div input {
+                height: 30px !important;
+                width: 200px !important;
+            }
+
+            #display-hero div div button {
+                height: 30px !important;
+            }
+
+            #cooking-man {
+                height: 200px !important;
+                padding-left: 120px !important;
+                padding-right: 180px !important;
+                box-sizing: border-box;
+            }
+
+            #cooking-man div {
+                width: 300px !important;
+                height: 200px !important;
+            }
+
+            /*Xử lý resposive danh sách pizza*/
+            #food-list-row1 {
+                flex-wrap: wrap !important;
+            }
+
+            #food-list-row2 {
+                flex-wrap: wrap !important;
+            }
+
+            #button-kitchen {
+                width: 350px;
+                flex-wrap: wrap !important;
+            }
+
+            #button-kitchen button:nth-child(4) {
+                border-radius: 10px 0px 0px 10px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .menu a {
+                font-size: 15px !important;
+            }
+
+            #frame-30 h1 {
+                font-size: 20px !important;
+            }
+
+            #display-hero {
+                height: 300px !important;
+            }
+
+            #display-hero div h1 {
+                font-size: 50px !important;
+            }
+
+            #display-hero div p {
+                font-size: 15px !important;
+            }
+
+            #display-hero div div input {
+                height: 30px !important;
+                width: 200px !important;
+            }
+
+            #display-hero div div button {
+                height: 30px !important;
+            }
+
+            #cooking-man {
+                height: 300px !important;
+                padding-left: 120px !important;
+                padding-right: 180px !important;
+                box-sizing: border-box;
+            }
+
+            #cooking-man div {
+                width: 300px !important;
+                height: 250px !important;
+            }
+
+            /*Xử lý resposive danh sách pizza*/
+            #food-list-row1 {
+                flex-wrap: wrap !important;
+            }
+
+            #food-list-row2 {
+                flex-wrap: wrap !important;
+            }
+
+            #button-kitchen {
+                width: 350px;
+                flex-wrap: wrap !important;
+            }
+
+            #button-kitchen button:nth-child(4) {
+                border-radius: 10px 0px 0px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid" id="header-section">
+        <div class="container-fluid" id="menu-section">
+            <div class="container" id="frame-30">
+                <h1 style="font-size:30px; font-family: Squada One; color: white; margin: 0px;">WHAT2EAT</h1>
+                <div class="menu" style="padding-top:5px; padding-bottom:5px;;box-sizing: border-box;">
+                    <a href="" style="font-size:20px; font-family: Arial; color: white; margin-right: 20px;">Home</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">About</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Menu</a>
+                    <a href=""
+                        style="font-size:20px; font-family: Arial;color: white; margin-right: 20px; height: 100%;">Blog</a>
+                    <a href="" style="font-size:20px; font-family: Arial;color: white;">Contact</a>
+                </div>
+                <div>
+                    <a href="" style="margin-right: 30px;">
+                        <img src="search.png" alt="" width="20px" height="20px">
+                    </a>
+                    <a href="trangGioHang.html"><img src="Card.png" alt="" width="17px" height="20px" id="gio-hang"></a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6" id="display-hero" style="padding: 0px;  height: 640px;">
+                <div>
+                    <h1 style="color: #FFFFFF; font-size: 60px; font-weight: 400;">Authentic Home <br>food in UK</h1>
+                    <p style=" color: #FFFFFF;">What2Eat is a courier service in which authentic home cook <br>food is
+                        delivered to a customer.</p>
+                    <div style="display: flex;">
+                        <input type="text" name="search-food" id="search-food" placeholder="Search food you love"
+                            style="height: 50px; width: 280px; border: 0px; border-radius: 5px 0px 0px 5px; padding-left: 20px; box-sizing: border-box;">
+                        <button
+                            style="color: white; height: 50px; width: 100px; border: 0px; border-radius: 0px 5px 5px 0px; background-color: rgb(254, 193, 26);">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" id="cooking-man"
+                style="padding: 0px;  height: 640px; padding-right: 200px; box-sizing: border-box;">
+                <div style="width: 500px; height: 400px;">
+                    <img src="cooking.man.header.png" alt="" width="100%" height="100%">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="kitchen-section" style="background-color: rgb(240, 240, 240);">
+        <div style="padding-left: 100px; padding-right: 100px; box-sizing: border-box; padding-top: 100px;">
+            <div style="width: 600px;">
+                <h1 style="font-size: 30px; margin-bottom: 20px; font-weight: 400;">Home Kitchen</h1>
+                <div id="button-kitchen" style="display: flex; margin-bottom: 40px;">
+                    <button
+                        style="padding: 5px 30px 5px 30px; border: 0px; background-color: #F3BA00; border-radius: 10px 0px 0px 10px;">All</button>
+                    <button
+                        style="padding: 5px 30px 5px 30px; border: 0.5px solid  #F3BA00; background-color: #FFFFFF;">Button</button>
+                    <button
+                        style="padding: 5px 30px 5px 30px; border: 0.5px solid  #F3BA00; background-color: #FFFFFF;">Free
+                        delivery</button>
+                    <button
+                        style="padding: 5px 30px 5px 30px; border: 0.5px solid  #F3BA00; background-color: #FFFFFF;">New</button>
+                    <button
+                        style="padding: 5px 30px 5px 30px; border: 0.5px solid  #F3BA00; background-color: #FFFFFF; border-radius: 0px 10px 10px 0px;">Coming</button>
+                </div>
+                <select name="food-type" id="food-type"
+                    style="width: 220px; height: 35px; color: grey; border-radius: 5px; padding-left: 10px;">
+                    <option value="filter">Filters</option>
+                </select>
+            </div>
+            <div id="food-list" style="margin-top: 30px;">
+                <div id="food-list-row1" style="margin: 0px; display: flex; justify-content: space-around;">
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="food-list-row2"
+                    style="margin: 50px 0px 0px 0px; display: flex; justify-content: space-around;">
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="width: 18rem; border-radius: 10px;">
+                            <img class="card-img-top" alt="Card image cap" width="100%" height="270px"
+                                style="border-radius: 10px 10px 0px 0px">
+                            <div class="card-body" style="padding: 10px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p style="margin:0px">Home Made pizza</p>
+                                    <p style="margin:0px;">$19</p>
+                                </div>
+                                <div style="display: flex;">
+                                    <div
+                                        style="display: flex; background-color: rgb(246, 246, 246); height: 20px; margin-right: 10px;">
+                                        <img src="ant-design_star-filled.png" alt="" width="15px" height="15px">
+                                        <p style="font-size: 12px;  margin-left: 5px;">4.7</p>
+                                    </div>
+                                    <p
+                                        style="background-color: rgb(246, 246, 246); height: 20px; font-size: 12px; margin-right: 140px;">
+                                        50-79
+                                        min</p>
+                                    <button
+                                        style="width: 20px; height: 20px; background-image: url(Cross.png); border: 0px; background-size: 100% 100%;"
+                                        class="add-to-cart"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="load-more" style="height: 200px; display: flex; justify-content: center; align-items: end;">
+            <button
+                style="border: 1px solid #F3BA00; height: 50px; width: 170px; border-radius: 10px; color: grey; padding-right: 30px; box-sizing: border-box;">+
+                Load
+                more...</button>
+        </div>
+    </div>
+    <div id="blog-section" class="container-fluid"
+        style="padding-left: 100px; padding-right: 100px; margin-top: 100px;">
+        <h1 style="font-size: 30px;">Our blog</h1>
+        <div id="blog-section-body" style=" display: flex; justify-content: space-between;">
+            <div id="blog-section-one">
+                <div class="card" style="width: 300px; border-radius: 10px; margin-bottom: 20px;">
+                    <div class="card-image-blog"
+                        style="width:300px; border-radius: 10px 10px 0px 0px; height: 220px; background-size: cover; background-position: 0px 0px;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 17px;">Most Satisfying Cake decorating Cake ideas</h5>
+                        <p class="card-text" style="font-size: 12px; color: gray;">Quis hendrerit nibh mauris sed
+                            faucibus. <br>Quis
+                            hendrerit nibh mauris sed
+                            faucibus.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 300px; border-radius: 10px;">
+                    <div class="card-image-blog"
+                        style="width:300px; border-radius: 10px 10px 0px 0px;  height: 220px; background-size: cover; background-position: 0px 0px;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 17px;">Most Satisfying Cake decorating Cake ideas</h5>
+                        <p class="card-text" style="font-size: 12px; color: gray;">Quis hendrerit nibh mauris sed
+                            faucibus. <br>Quis
+                            hendrerit nibh mauris sed
+                            faucibus.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="blog-section-two">
+                <div class="card" style="width: 600px; border-radius: 10px;">
+                    <div class="blog-background card-image-blog"
+                        style="width:600px; border-radius: 10px 10px 0px 0px; height: 400px; background-size: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 25px;">Most Satisfying Cake decorating Cake ideas</h5>
+                        <p class="card-text" style="font-size: 12px; color: gray;">Quis hendrerit nibh mauris sed
+                            faucibus. Quis
+                            hendrerit nibh mauris sed
+                            faucibus is sed
+                            faucibus.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="blog-section-three">
+                <div class="card" style="width: 300px; border-radius: 10px; margin-bottom: 20px;">
+                    <div class="card-image-blog"
+                        style="width:300px;border-radius: 10px 10px 0px 0px; height: 220px; background-size: cover; ">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 17px;">Most Satisfying Cake decorating Cake ideas</h5>
+                        <p class="card-text" style="font-size: 12px; color: gray;">Quis hendrerit nibh mauris sed
+                            faucibus. <br>Quis
+                            hendrerit nibh mauris sed
+                            faucibus.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 300px; border-radius: 10px;">
+                    <div class="card-image-blog"
+                        style="width:300px;border-radius: 10px 10px 0px 0px; height: 220px; background-size: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 17px;">Most Satisfying Cake decorating Cake ideas</h5>
+                        <p class="card-text" style="font-size: 12px; color: gray;">Quis hendrerit nibh mauris sed
+                            faucibus. <br>Quis
+                            hendrerit nibh mauris sed
+                            faucibus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+    <script>
+
+        $(document).ready(function () {
+            var gPizzaList;
+            onPageLoading();
+            $(".add-to-cart").on("click", function () {
+                console.log(gPizzaList);
+                for (var bI = 0; bI < gPizzaList.length; bI++) {
+                    if (gPizzaList[bI].id === $(this).attr("id")) {
+                        var dem = Number(localStorage.getItem(`pizza${bI + 1}`));
+                        if (dem != null) {
+                            dem += 1;
+                        }
+                        else {
+                            dem = 1;
+                        }
+                        localStorage.setItem(`pizza${bI + 1}`, `${dem}`);
+                    }
+                }
+                localStorage.setItem(`demSanPham`, `1`);
+                $("#gio-hang").css("filter", "invert(70%) sepia(100%) saturate(1000%) hue-rotate(10deg) brightness(105%) contrast(105%)");
+            })
+            function onPageLoading() {
+                // Gọi API lấy danh sách pizza và hiển thị
+                $.ajax({
+                    url: "https://64747ed27de100807b1b0fa4.mockapi.io/api/v1/" + "/pizza",
+                    type: "GET",
+                    dataType: 'json', // added data type
+                    async: false,
+                    success: function (res) {
+                        gPizzaList = res;
+                        console.log(typeof gPizzaList);
+                        for (var bI = 0; bI < res.length; bI++) {
+                            $(`#food-list`).find(`.card-img-top:eq(${bI})`).prop("src", `${res[bI].imageUrl}`);
+                            $(`#food-list`).find(`.add-to-cart:eq(${bI})`).prop("id", `${res[bI].id}`);
+                        }
+                        var vI = 0;
+                        console.log(res);
+                        console.log(res.length)
+                        for (var bI = 0; bI < res.length; bI++) {
+                            $(`#food-list`).find(`.card-img-top:eq(${bI})`).prop("src", `${res[bI].imageUrl}`);
+                        }
+                        $(".card-body").find("div:eq(0)").find("p:eq(0)").each(function () {
+                            $(this).html(res[vI].name);
+                            vI += 1;
+                        });
+                        vI = 0;
+                        $(".card-body").find("div:eq(0)").find("p:eq(1)").each(function () {
+                            $(this).html(`$${res[vI].price}`);
+                            vI += 1;
+                        });
+                        vI = 0;
+                        $(".card-body").find("div:eq(1)").find("div:eq(0)").find("p").each(function () {
+                            $(this).html(res[vI].rating);
+                            vI += 1;
+                        });
+                        vI = 0;
+                        $(".time").each(function () {
+                            $(this).html(res[vI].time);
+                            vI += 1;
+                        });
+                    },
+                    error: function (ajaxContext) {
+                        alert(ajaxContext.responseText)
+                    }
+                });
+
+                $.ajax({
+                    url: "https://64747ed27de100807b1b0fa4.mockapi.io/api/v1/" + "/blogs",
+                    type: "GET",
+                    dataType: 'json', // added data type
+                    success: function (res) {
+                        console.log(JSON.stringify(res));
+                        console.log(res.length)
+                        for (var bI = 0; bI < res.length; bI++) {
+                            console.log(res[bI].imageUrl);
+                            $(`#blog-section-body`).find(`.card-image-blog:eq(${bI})`).css("background-image", `url(${res[bI].imageUrl})`);
+                        }
+                    },
+                    error: function (ajaxContext) {
+                        alert(ajaxContext.responseText)
+                    }
+                });
+                var demSanPham = localStorage.getItem("demSanPham");
+                console.log(demSanPham);
+                if (demSanPham != null) {
+                    $("#gio-hang").css("filter", "invert(70%) sepia(100%) saturate(1000%) hue-rotate(10deg) brightness(105%) contrast(105%)");
+                }
+                else {
+                    $("#gio-hang").css("filter", "none");
+                }
+            }
+        })
+
+
+    </script>
+</body>
+
+</html>
